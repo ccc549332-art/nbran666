@@ -1,0 +1,91 @@
+name: build-tipa
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 显示仓库结构（排错用）
+        run: |
+          echo "=== 顶层 ==="
+          ls -la
+          echo "=== 找关键文件 ==="
+          find . -name "make_tipa.py" -o -name "esp.mm" -o -name "main.mm" | head -30
+
+      - name: 定位工程根目录
+        id: root
+        run: |
+          MT=$(find . -name make_tipa.py -print -quit)
+          SELF=$(find . -type d -name selfbuild -print -quit)
+          APP=$(find . -type d -name app -print -quit)
+          echo "make_tipa = $MT"
+          echo "selfbuild = $SELF"
+          echo "app       = $APP"
+          echo "root=$(dirname $MT)" >> $GITHUB_OUTPUT
+          echo "self=$(dirname $SELF)" >> $GITHUB_OUTPUT
+          echo "app=$(dirname $APP)" >> $GITHUB_OUTPUT
+
+      - name: 拉 imgui 1.87
+        run: |
+          git clone --depth 1 --branch v1.87 https://github.com/ocornut/imgui.git "$RUNNER_TEMP/imgui"
+
+      - name: 编 payload（注入游戏的 dylib）
+        env:
+          R: ${{ steps.root.outputs.root }}
+        run: |
+          set -e
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          IMG="$RUNNER_TEMP/imgui"
+          mkdir -p build
+          clang++ -arch arm64 -dynamiclib -O2 -fobjc-arc -std=c++17 \
+            -isysroot "$SDK" -miphoneos-version-min=14.0 \
+            -I"$R/selfbuild" -I"$R" -I"$IMG" -I"$IMG/backends" \
+            "$R/payload_entry.mm" \
+            "$R/selfbuild/esp.mm" "$R/selfbuild/overlay.mm" \
+            "$R/selfbuild/aimbot.mm" "$R/selfbuild/aimbot_touch.mm" \
+            "$R/selfbuild/items.mm" "$R/selfbuild/projectile.mm" \
+            "$R/selfbuild/visibility.mm" "$R/selfbuild/scanner.cpp" \
+            "$R/selfbuild/settings_glue.mm" \
+            "$IMG/imgui.cpp" "$IMG/imgui_draw.cpp" "$IMG/imgui_tables.cpp" \
+            "$IMG/imgui_widgets.cpp" "$IMG/backends/imgui_impl_metal.mm" \
+            -framework UIKit -framework Foundation -framework Metal \
+            -framework MetalKit -framework QuartzCore \
+            -o build/libespcustom.dylib
+
+      - name: 编 App 主程序
+        env:
+          R: ${{ steps.root.outputs.root }}
+        run: |
+          set -e
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          mkdir -p build
+          clang++ -arch arm64 -O2 -fobjc-arc -std=c++17 \
+            -isysroot "$SDK" -miphoneos-version-min=14.0 \
+            -I"$R/selfbuild" -I"$R" \
+            "$R/app/main.mm" "$R/app/inject_libjailbreak.mm" \
+            "$R/selfbuild/settings_view.mm" \
+            -framework UIKit -framework Foundation \
+            -o build/QBLESP
+
+      - name: 打包 tipa
+        env:
+          R: ${{ steps.root.outputs.root }}
+        run: |
+          cd "$R"
+          python3 make_tipa.py build/QBLESP build/libespcustom.dylib || \
+          python make_tipa.py build/QBLESP build/libespcustom.dylib
+          ls -la build/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QBLESP-tipa
+          path: |
+            **/build/*.tipa
+            **/build/libespcustom.dylib
+            **/build/QBLESP
+          if-no-files-found: error
