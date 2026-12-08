@@ -24,7 +24,8 @@ jobs:
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           IMG="$RUNNER_TEMP/imgui"
           mkdir -p build
-          clang++ -arch arm64 -dynamiclib -O2 -fobjc-arc -std=c++17 \
+          clang++ -target arm64-apple-ios14.0 -arch arm64 -dynamiclib -O2 -fobjc-arc -std=c++17 \
+            -Wno-objc-root-class -Wno-unused-command-line-argument \
             -isysroot "$SDK" -miphoneos-version-min=14.0 \
             -I"$R/selfbuild" -I"$R" -I"$IMG" -I"$IMG/backends" \
             "$R/payload_entry.mm" \
@@ -32,7 +33,7 @@ jobs:
             "$R/selfbuild/aimbot.mm" "$R/selfbuild/aimbot_touch.mm" \
             "$R/selfbuild/items.mm" "$R/selfbuild/projectile.mm" \
             "$R/selfbuild/visibility.mm" "$R/selfbuild/scanner.mm" \
-            "$R/selfbuild/settings_glue.mm" \
+            "$R/selfbuild/settings_glue.mm" "$R/selfbuild/offsets_io.mm" \
             "$IMG/imgui.cpp" "$IMG/imgui_draw.cpp" "$IMG/imgui_tables.cpp" \
             "$IMG/imgui_widgets.cpp" "$IMG/backends/imgui_impl_metal.mm" \
             -framework UIKit -framework Foundation -framework Metal \
@@ -43,15 +44,17 @@ jobs:
         run: |
           set -e
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
-          clang++ -arch arm64 -O2 -fobjc-arc -std=c++17 \
+          clang++ -target arm64-apple-ios14.0 -arch arm64 -O2 -fobjc-arc -std=c++17 \
             -isysroot "$SDK" -miphoneos-version-min=14.0 \
             -I"$R/selfbuild" -I"$R" \
             "$R/app/main.mm" "$R/app/inject_libjailbreak.mm" \
             "$R/selfbuild/settings_view.mm" \
-            -framework UIKit -framework Foundation -o build/QBLESP
+            -framework UIKit -framework Foundation -framework QuartzCore \
+            -o build/QBLESP
 
       - name: tipa
         run: |
+          set -e
           python3 "$R/make_tipa.py" build/QBLESP build/libespcustom.dylib
           ls -la build
 
