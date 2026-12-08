@@ -1,42 +1,25 @@
 name: build-tipa
+on: [push, workflow_dispatch]
 
-on:
-  push:
-  workflow_dispatch:
+env:
+  R: qbl-re
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: 显示仓库结构（排错用）
+      - name: tree
         run: |
-          echo "=== 顶层 ==="
           ls -la
-          echo "=== 找关键文件 ==="
-          find . -name "make_tipa.py" -o -name "esp.mm" -o -name "main.mm" | head -30
+          ls -la "$R"
+          ls -la "$R/selfbuild" | head -30
 
-      - name: 定位工程根目录
-        id: root
-        run: |
-          MT=$(find . -name make_tipa.py -print -quit)
-          SELF=$(find . -type d -name selfbuild -print -quit)
-          APP=$(find . -type d -name app -print -quit)
-          echo "make_tipa = $MT"
-          echo "selfbuild = $SELF"
-          echo "app       = $APP"
-          echo "root=$(dirname $MT)" >> $GITHUB_OUTPUT
-          echo "self=$(dirname $SELF)" >> $GITHUB_OUTPUT
-          echo "app=$(dirname $APP)" >> $GITHUB_OUTPUT
+      - name: imgui
+        run: git clone --depth 1 --branch v1.87 https://github.com/ocornut/imgui.git "$RUNNER_TEMP/imgui"
 
-      - name: 拉 imgui 1.87
-        run: |
-          git clone --depth 1 --branch v1.87 https://github.com/ocornut/imgui.git "$RUNNER_TEMP/imgui"
-
-      - name: 编 payload（注入游戏的 dylib）
-        env:
-          R: ${{ steps.root.outputs.root }}
+      - name: payload
         run: |
           set -e
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
@@ -57,35 +40,26 @@ jobs:
             -framework MetalKit -framework QuartzCore \
             -o build/libespcustom.dylib
 
-      - name: 编 App 主程序
-        env:
-          R: ${{ steps.root.outputs.root }}
+      - name: app
         run: |
           set -e
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
-          mkdir -p build
           clang++ -arch arm64 -O2 -fobjc-arc -std=c++17 \
             -isysroot "$SDK" -miphoneos-version-min=14.0 \
             -I"$R/selfbuild" -I"$R" \
             "$R/app/main.mm" "$R/app/inject_libjailbreak.mm" \
             "$R/selfbuild/settings_view.mm" \
-            -framework UIKit -framework Foundation \
-            -o build/QBLESP
+            -framework UIKit -framework Foundation -o build/QBLESP
 
-      - name: 打包 tipa
-        env:
-          R: ${{ steps.root.outputs.root }}
+      - name: tipa
         run: |
-          cd "$R"
-          python3 make_tipa.py build/QBLESP build/libespcustom.dylib || \
-          python make_tipa.py build/QBLESP build/libespcustom.dylib
-          ls -la build/
+          python3 "$R/make_tipa.py" build/QBLESP build/libespcustom.dylib
+          ls -la build
 
       - uses: actions/upload-artifact@v4
         with:
           name: QBLESP-tipa
           path: |
-            **/build/*.tipa
-            **/build/libespcustom.dylib
-            **/build/QBLESP
-          if-no-files-found: error
+            build/*.tipa
+            build/libespcustom.dylib
+            build/QBLESP
