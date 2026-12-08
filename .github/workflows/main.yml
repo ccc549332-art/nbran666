@@ -12,9 +12,8 @@ jobs:
 
       - name: tree
         run: |
-          ls -la
           ls -la "$R"
-          ls -la "$R/selfbuild" | head -30
+          ls -la "$R/selfbuild"
 
       - name: imgui
         run: git clone --depth 1 --branch v1.87 https://github.com/ocornut/imgui.git "$RUNNER_TEMP/imgui"
@@ -32,7 +31,7 @@ jobs:
             "$R/selfbuild/esp.mm" "$R/selfbuild/overlay.mm" \
             "$R/selfbuild/aimbot.mm" "$R/selfbuild/aimbot_touch.mm" \
             "$R/selfbuild/items.mm" "$R/selfbuild/projectile.mm" \
-            "$R/selfbuild/visibility.mm" "$R/selfbuild/scanner.cpp" \
+            "$R/selfbuild/visibility.mm" "$R/selfbuild/scanner.mm" \
             "$R/selfbuild/settings_glue.mm" \
             "$IMG/imgui.cpp" "$IMG/imgui_draw.cpp" "$IMG/imgui_tables.cpp" \
             "$IMG/imgui_widgets.cpp" "$IMG/backends/imgui_impl_metal.mm" \
