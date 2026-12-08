@@ -37,7 +37,7 @@ jobs:
             "$IMG/imgui.cpp" "$IMG/imgui_draw.cpp" "$IMG/imgui_tables.cpp" \
             "$IMG/imgui_widgets.cpp" "$IMG/backends/imgui_impl_metal.mm" \
             -framework UIKit -framework Foundation -framework Metal \
-            -framework MetalKit -framework QuartzCore \
+            -framework MetalKit -framework QuartzCore -framework CoreGraphics \
             -o build/libespcustom.dylib
 
       - name: app
@@ -49,7 +49,7 @@ jobs:
             -I"$R/selfbuild" -I"$R" \
             "$R/app/main.mm" "$R/app/inject_libjailbreak.mm" \
             "$R/selfbuild/settings_view.mm" \
-            -framework UIKit -framework Foundation -framework QuartzCore \
+            -framework UIKit -framework Foundation -framework QuartzCore -framework CoreGraphics \
             -o build/QBLESP
 
       - name: tipa
