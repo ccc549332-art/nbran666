@@ -1,0 +1,71 @@
+0x100019be0  profile_id | profile_hash | build_tag | game_uuid | target_image_base | persistent_level_hint
+0x100056e50  audience
+0x100091694  server_code | serverCode | udid_revoked | device_revoked | device_banned | udid_limit
+0x1000cfe9c  com.qbl.root.session.invalid
+0x1000fab70  profile/list | profile.list | challenge | challenge | renew | renew
+0x1000fb690  https://t.me/quangblueios_share_channel
+0x1000fb874  Kiểm tra toàn vẹn thất bại | audience | Key đăng nhập không hợp lệ | Thiết bị chưa cài đặt hồ sơ UDID
+0x1000fcf34  %@/api/v6/device-profile/%@.mobileconfig | return_scheme
+0x1000fd864  CFBundleURLTypes | http | https | file | data | javascript
+0x100100084  status | status | udid | udid | ready | expired
+0x100100ff8  Không thể tạo hồ sơ xác thực thiết bị
+0x100101584  Không thể mở hồ sơ QBL UDID
+0x100101cb4  Không thể mở hồ sơ QBL UDID
+0x100102008  device-profile | /complete | Callback URL không hợp lệ
+0x100103de0  Chưa nhận được UDID từ cấu hình
+0x100104f90  audience | action | reset-device | Thiếu key hoặc UDID thiết bị | preview
+0x10010624c  challenge_id | challenge | reset_preview | snapshot | Phản hồi xem trước reset không hợp lệ | _challenge_id
+0x10010713c  requires_reset | penalty_days | free_resets_after | Đổi thiết bị lần này sẽ trừ %ld ngày sử dụng. Tiếp tục? | Key chưa liên kết thiết bị nào; đặt lại miễn phí và không trừ ngày. | Miễn phí đổi thiết bị (còn %ld lượt miễn phí sau lần này). Tiếp tục?
+0x10010776c  _challenge_id | _challenge | snapshot | _license_hash | Thiếu dữ liệu xác nhận đổi thiết bị
+0x100108f0c  Đổi thiết bị thất bại | message | message | Đổi thiết bị thành công
+0x1001095a0  %@|%@ | data | error
+0x10010ad28  data | error
+0x10010bd20  minimum_protocol | profile | name | profile_version | version | status
+0x10010e408  credential.v6 | credential.v6
+0x10010fc68  device | audience | Đã đăng xuất
+0x100110b28  device | audience | epoch | params | uuid
+0x100111d64  device | audience | epoch | params
+0x100113508  vm_compile_timeout | session_invalid | invalid_request
+0x100114838  vm_compile_failed
+0x100114cd4  server_code | serverCode
+0x100115794  session_invalid | policy_epoch_stale
+0x1001159c8  license_invalid | license_expired | udid_revoked | device_revoked | device_banned
+0x100116098  signed_denial
+0x1001163a0  udid_limit | device_limit | profile_invalid
+0x1001167a4  build_tag | game_uuid | target_image_base | %llu | persistent_level_hint | %llu
+0x100117fa4  vm_seed | Thiếu dữ liệu VM v6 | vm_iv | vm_tag | vm_ct | recipe_version
+0x10011a27c  Yêu cầu đăng nhập đã bị hủy | challenge_id | challenge | challenge_id | challenge | device_info
+0x10011b960  Yêu cầu đăng nhập đã bị hủy | session_id | launch_id | lease | Thiếu phiên hoặc lease | Máy chủ trả về dữ liệu đăng nhập không đầy đủ
+0x100120fcc  audience | generation
+0x10012199c  lease
+0x100122584  Phiên helper không thể tự xác thực lại | Phiên xác thực đã hết hiệu lực, vui lòng đăng nhập lại | Phiên xác thực đã hết hiệu lực
+0x1001248d0  Không thể đồng bộ UUID
+0x100125380  Không thể đồng bộ UUID
+0x100125edc  uuids | uuids
+0x10012aef4  audience
+0x10012cd64  audience | path | Binary integrity check failed | Application audience mismatch | action | Unsupported AuthVM v6 endpoint
+0x100132284  com.qbl.authvm.module
+0x100132778  TLS pin verification could not be confirmed | Empty HTTP response
+0x100134da8  code | code | request_rejected | license_expired | udid_limit | license_invalid
+0x100139978  0123456789abcdefABCDEF | %@/api/v6/device-profile/status/%@ | Invalid enrollment token | Binary integrity check failed | Invalid enrollment token
+0x10013adf8  Empty status response | Invalid status response
+0x10016f6b8  credential.v6 | audience | authlease.v6 | launch.v6 | authlease.v5 | launch.v5
+0x100170684  epoch | device | audience | launch
+0x1001716b0  reason | Tạm hoãn gia hạn phiên
+0x100172924  license_end | modes | level | level
+0x100174bd0  session_id | launch_id | launch
+0x100176cf0  Phiên yêu cầu đã bị thay thế | Kiểm tra toàn vẹn ứng dụng thất bại | launch | Dữ liệu phiên v6 từ máy chủ không hợp lệ
+0x100178410  Thiếu khóa cài đặt bản build v6 | Phiên xác thực máy chủ không qua được kiểm tra runtime | Không thể chuẩn bị giao dịch quyền phiên | Không thể kích hoạt quyền phiên đã ký
+0x10017a138  reason | Phiên đã bị thu hồi | epoch
+0x10017a900  credential.v6 | audience | device.v6 | authlease.v6
+0x10017bf08  reason | Đã đăng xuất | epoch
+0x10017f084  reason | epoch
+0x100180a1c  
+0x100181fd4  
+0x100182c88  device.v6 | credential.v6 | authlease.v6
+0x100184ff4  action
+0x100188c00  Helper session unavailable
+0x10018a2f4  Cannot fetch profiles via helper
+0x10018a990  Key không có quyền đồng bộ UUID | Helper session unavailable | UUID không hợp lệ
+0x10018be94  Đã đồng bộ UUID | Không thể đồng bộ UUID
+0x10018d5f8  device.v6 | credential.v6 | authlease.v6
